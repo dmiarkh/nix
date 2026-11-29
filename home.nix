@@ -4,6 +4,13 @@
   config,
   ...
 }:
+let
+  browser = "vivaldi-stable.desktop";
+  files = "nemo.desktop";
+  video = "vlc.desktop";
+  pdf = "org.pwmt.zathura.desktop";
+  image = "imv.desktop";
+in
 {
   imports = [
     ./homeModules/noctalia
@@ -172,6 +179,14 @@
             ];
             run = "cd ~/dev";
             desc = "Go to the projects directory";
+          }
+          {
+            on = [
+              "g"
+              "P"
+            ];
+            run = "cd ~/Pictures";
+            desc = "Go to the pictures directory";
           }
           {
             on = [
@@ -366,6 +381,39 @@
         --replace-fail 'overall = { bg = "#1e1e2e" }' 'overall = { bg = "reset" }'
     ''
   );
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = files;
+      "text/html" = browser;
+      "x-scheme-handler/http" = browser;
+      "x-scheme-handler/https" = browser;
+      "x-scheme-handler/about" = browser;
+      "x-scheme-handler/unknown" = browser;
+      "application/pdf" = pdf;
+      "video/mp4" = video;
+      "video/x-matroska" = video;
+      "image/png" = image;
+      "image/jpeg" = image;
+      "image/gif" = image;
+      "image/webp" = image;
+      "image/bmp" = image;
+      "image/tiff" = image;
+      "image/svg+xml" = image;
+      "image/avif" = image;
+      "image/heic" = image;
+      "image/jxl" = image;
+      "image/x-icon" = image;
+      "image/vnd.microsoft.icon" = image;
+      "image/x-tga" = image;
+      "image/x-portable-pixmap" = image;
+      "image/x-portable-graymap" = image;
+      "image/x-portable-bitmap" = image;
+      "image/x-portable-anymap" = image;
+    };
+  };
+
   # Same as system.stateVersion in configuration.nix
   # Do not change
   home.stateVersion = "26.05";
