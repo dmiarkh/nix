@@ -56,6 +56,8 @@
     printing.enable = true;
     usbmuxd.enable = true;
     pulseaudio.enable = false;
+    lact.enable = true;
+    espanso.enable = true;
     pipewire = {
       enable = true;
       alsa = {
@@ -138,52 +140,55 @@
   qt.platformTheme = "qt5ct";
 
   programs = {
+    bat.enable = true;
+    ente-auth.enable = true;
+    firefox.enable = true;
+    fzf = {
+      keybindings = true;
+      fuzzyCompletion = true;
+    };
+    gamescope.enable = true;
+    gamemode.enable = true;
+    google-chrome.enable = true;
     hyprland = {
       enable = true;
       withUWSM = true;
       xwayland.enable = true;
     };
-    gamescope.enable = true;
-    gamemode.enable = true;
-    steam = {
+    localsend.enable = true;
+    neovim = {
       enable = true;
-      extraCompatPackages = [ pkgs.proton-ge-bin ];
+      defaultEditor = true;
+      vimAlias = true;
     };
-    google-chrome.enable = true;
     nh = {
       enable = true;
       flake = "/home/dima/nix";
       clean.enable = true;
       clean.extraArgs = "--keep 5 --keep-since 6d";
     };
-    firefox.enable = true;
-    yazi.enable = true;
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      vimAlias = true;
-    };
-    bat.enable = true;
-    zoxide = {
-      enable = true;
-      flags = [ "--cmd cd" ];
-    };
-    ente-auth.enable = true;
+    obs-studio.enable = true;
     starship = {
       enable = true;
       enableZshIntegration = true;
     };
-    zsh = {
+    steam = {
       enable = true;
-    };
-    fzf = {
-      keybindings = true;
-      fuzzyCompletion = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
     tmux = {
       enable = true;
     };
-    obs-studio.enable = true;
+    vscode.enable = true;
+    yazi.enable = true;
+    zoom-us.enable = true;
+    zoxide = {
+      enable = true;
+      flags = [ "--cmd cd" ];
+    };
+    zsh = {
+      enable = true;
+    };
   };
 
   # Allow unfree packages
@@ -195,21 +200,17 @@
     };
     systemPackages = with pkgs; [
       age
-      protonplus
-      lutris
-      ncdu
-      libreoffice
-      tlrc
       alacritty
       bitwarden-desktop
       bluetui
       bottom
       brave-origin
-      qmk
-      dos2unix # qmk dependency
       bruno
       calc
       ddcutil
+      discord
+      dos2unix # qmk dependency
+      duf
       eza
       fastfetch
       fd
@@ -219,6 +220,7 @@
       gcc
       ghostty
       gimp
+      gitleaks
       gnome-epub-thumbnailer
       gnumake
       (heroic.override {
@@ -230,16 +232,24 @@
       })
       imv
       kdePackages.dolphin
+      libreoffice
+      lutris
       mailspring
+      ncdu
       nemo
+      newsraft
       nodejs
+      obsidian
       playerctl
+      ppsspp
+      protonplus
       qbittorrent
-      ripgrep
+      qmk
+      ripgrep-all
       telegram-desktop
+      tlrc
       tree-sitter
       unzip
-      discord
       vivaldi
       vivaldi-ffmpeg-codecs
       vlc
