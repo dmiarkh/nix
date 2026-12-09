@@ -45,7 +45,14 @@
   services = {
     xserver.videoDrivers = [ "nvidia" ];
     power-profiles-daemon.enable = true;
-    displayManager.ly.enable = true;
+    displayManager.ly = {
+      enable = true;
+      settings = {
+        animation = "matrix";
+        hide_version_string = true;
+        session_log = "null";
+      };
+    };
     printing.enable = true;
     usbmuxd.enable = true;
     pulseaudio.enable = false;
