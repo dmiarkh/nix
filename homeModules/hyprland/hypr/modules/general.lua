@@ -58,4 +58,8 @@ hl.config({
 	ecosystem = {
 		no_donation_nag = true,
 	},
+
+	render = {
+		direct_scanout = 2,
+	},
 })
