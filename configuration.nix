@@ -239,7 +239,7 @@
       telegram-desktop
       tree-sitter
       unzip
-      vesktop
+      discord
       vivaldi
       vivaldi-ffmpeg-codecs
       vlc
